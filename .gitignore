@@ -1,0 +1,10 @@
+node_modules
+.env
+.env.local
+backend/dist
+backend/node_modules
+frontend/.next
+frontend/node_modules
+frontend/.turbo
+**/coverage
+**/*.log
