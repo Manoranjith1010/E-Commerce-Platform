@@ -18,6 +18,11 @@ html {
   scroll-behavior: smooth;
 }
 
+:root {
+  --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: Georgia, "Times New Roman", serif;
+}
+
 body {
   margin: 0;
   min-height: 100vh;

@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
-import { Manrope, Space_Grotesk } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
-
-const headingFont = Space_Grotesk({ subsets: ["latin"], variable: "--font-heading" });
-const bodyFont = Manrope({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata: Metadata = {
   title: "E-Commerce Platform",
@@ -13,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${headingFont.variable} ${bodyFont.variable}`}>
+    <html lang="en">
       <body>
         <div className="mx-auto flex min-h-screen max-w-7xl flex-col px-4 py-6 sm:px-6 lg:px-8">
           <header className="glass animate-rise sticky top-4 z-20 rounded-3xl px-5 py-4 shadow-glow">
