@@ -35,6 +35,17 @@ A modern, production-ready e-commerce platform built with Next.js, React, Node.j
 - npm or yarn package manager
 - Git
 
+## ✅ Production Validation (One Command)
+
+From repository root, run:
+
+```bash
+node scripts/validate-production.mjs
+```
+
+This validates the production path by checking environment keys (when local env files are present), running backend build, frontend lint, and frontend build.
+See [DEPLOY_CHECKLIST.md](DEPLOY_CHECKLIST.md) for the full deployment checklist.
+
 ## 🚀 Quick Start
 
 ### 1. Clone the Repository
