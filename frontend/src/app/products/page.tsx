@@ -3,6 +3,12 @@ const products = [
   { name: "Canvas Weekender", price: "$132", description: "Carry-on friendly with internal pockets." },
   { name: "Field Watch", price: "$199", description: "Clean dial with a brushed steel case." },
   { name: "Ceramic Mug Set", price: "$48", description: "Matte finish with hand-glazed texture." },
+  { name: "Linen Camp Shirt", price: "$72", description: "Breathable weave with corozo-style buttons." },
+  { name: "Merino Beanie", price: "$36", description: "Soft knit for cool-weather layering." },
+  { name: "Trail Runner", price: "$118", description: "Cushioned sole with grippy all-terrain tread." },
+  { name: "Oak Desk Lamp", price: "$96", description: "Warm LED glow with an adjustable arm." },
+  { name: "Waffle Throw Blanket", price: "$64", description: "Textured cotton blend for cozy evenings." },
+  { name: "Aero Water Bottle", price: "$28", description: "Double-wall insulation keeps drinks cold for hours." },
 ];
 
 export default function ProductsPage() {
