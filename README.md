@@ -193,6 +193,17 @@ NEXT_PUBLIC_API_URL=http://localhost:3001
 - `POST /api/auth/refresh` - Refresh access token
 - `GET /api/auth/me` - Get current user (protected)
 
+### Storefront and orders
+- `GET /api/products` - List active products (`?search=` is supported)
+- `GET /api/products/:id` - Get one active product
+- `POST /api/orders` - Create an order and decrement stock (protected)
+- `GET /api/orders` - List the signed-in user's orders (protected)
+- `POST /api/admin/products` - Create a product (admin)
+- `PATCH /api/admin/products/:id` - Update a product (admin)
+- `DELETE /api/admin/products/:id` - Archive a product (admin)
+
+Run `npm run db:seed` in `backend` after `prisma db push` to load the sample catalog. The frontend includes a searchable product grid, client-side cart, and authenticated checkout at `/cart`.
+
 ### Response Format
 Success:
 ```json
