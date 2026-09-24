@@ -21,6 +21,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 <Link className="rounded-full px-3 py-2 transition hover:bg-slate-900 hover:text-white" href="/products">
                   Products
                 </Link>
+                <Link className="rounded-full px-3 py-2 transition hover:bg-slate-900 hover:text-white" href="/cart">
+                  Cart
+                </Link>
                 <Link className="rounded-full px-3 py-2 transition hover:bg-slate-900 hover:text-white" href="/login">
                   Login
                 </Link>
