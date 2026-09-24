@@ -1,4 +1,3 @@
-import { randomUUID } from "node:crypto";
 import { Router, type Request, type Response } from "express";
 import { body, validationResult } from "express-validator";
 import { comparePassword, createAuthTokens, hashPassword, verifyRefreshToken } from "../lib/auth.js";
@@ -26,7 +25,7 @@ const loginValidation = [
   body("password").notEmpty().withMessage("Password is required"),
 ];
 
-function serializeUser(user: NonNullable<ReturnType<typeof findUserById>>) {
+function serializeUser(user: { id: string; email: string; firstName: string; lastName: string; role: string; createdAt: Date; updatedAt: Date }) {
   return {
     id: user.id,
     email: user.email,
@@ -53,14 +52,13 @@ router.post("/register", registrationValidation, async (req: Request, res: Respo
     lastName: string;
   };
 
-  if (findUserByEmail(email)) {
+  if (await findUserByEmail(email)) {
     res.status(409).json({ error: "Email is already registered" });
     return;
   }
 
   const passwordHash = await hashPassword(password);
-  const user = createUser({
-    id: randomUUID(),
+  const user = await createUser({
     email,
     passwordHash,
     firstName,
@@ -91,7 +89,7 @@ router.post("/login", loginValidation, async (req: Request, res: Response) => {
   }
 
   const { email, password } = req.body as { email: string; password: string };
-  const user = findUserByEmail(email);
+  const user = await findUserByEmail(email);
 
   if (!user) {
     res.status(401).json({ error: "Invalid credentials" });
@@ -136,7 +134,7 @@ router.post("/refresh", async (req: Request, res: Response) => {
       return;
     }
 
-    const user = findUserById(decoded.sub);
+    const user = await findUserById(decoded.sub);
 
     if (!user) {
       res.status(404).json({ error: "User not found" });
@@ -160,9 +158,9 @@ router.post("/refresh", async (req: Request, res: Response) => {
   }
 });
 
-router.get("/me", requireAuth, (req: Request, res: Response) => {
+router.get("/me", requireAuth, async (req: Request, res: Response) => {
   const authRequest = req as AuthenticatedRequest;
-  const user = authRequest.auth ? findUserById(authRequest.auth.userId) : undefined;
+  const user = authRequest.auth ? await findUserById(authRequest.auth.userId) : undefined;
 
   if (!user) {
     res.status(404).json({ error: "User not found" });
