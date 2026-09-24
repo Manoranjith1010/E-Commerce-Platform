@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import express from "express";
 import helmet from "helmet";
 import authRouter from "./routes/auth.js";
+import commerceRouter from "./routes/commerce.js";
 
 dotenv.config();
 
@@ -19,6 +20,7 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.use("/api/auth", authRouter);
+app.use("/api", commerceRouter);
 
 app.use((_req, res) => {
   res.status(404).json({ error: "Route not found" });
