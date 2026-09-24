@@ -1,36 +1,34 @@
-const products = [
-  { name: "Urban Overshirt", price: "$84", description: "Relaxed fit, heavyweight cotton." },
-  { name: "Canvas Weekender", price: "$132", description: "Carry-on friendly with internal pockets." },
-  { name: "Field Watch", price: "$199", description: "Clean dial with a brushed steel case." },
-  { name: "Ceramic Mug Set", price: "$48", description: "Matte finish with hand-glazed texture." },
-  { name: "Linen Camp Shirt", price: "$72", description: "Breathable weave with corozo-style buttons." },
-  { name: "Merino Beanie", price: "$36", description: "Soft knit for cool-weather layering." },
-  { name: "Trail Runner", price: "$118", description: "Cushioned sole with grippy all-terrain tread." },
-  { name: "Oak Desk Lamp", price: "$96", description: "Warm LED glow with an adjustable arm." },
-  { name: "Waffle Throw Blanket", price: "$64", description: "Textured cotton blend for cozy evenings." },
-  { name: "Aero Water Bottle", price: "$28", description: "Double-wall insulation keeps drinks cold for hours." },
-];
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { commerceApi, type Product } from "@/lib/api";
+import { useCartStore } from "@/store/cartStore";
 
 export default function ProductsPage() {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [search, setSearch] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const add = useCartStore((state) => state.add);
+  const count = useCartStore((state) => state.items.reduce((sum, item) => sum + item.quantity, 0));
+
+  useEffect(() => {
+    commerceApi.products(search).then((response) => setProducts(response.data.products)).catch(() => setError("Unable to load products. Start the backend and seed the database."));
+  }, [search]);
+
   return (
     <section className="space-y-8">
-      <div className="max-w-2xl space-y-4">
-        <h1 className="font-[family-name:var(--font-heading)] text-4xl font-bold tracking-tight text-slate-950">Featured products</h1>
-        <p className="text-slate-600">A curated sample catalog to anchor product listing and API integration work.</p>
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="space-y-3"><h1 className="font-[family-name:var(--font-heading)] text-4xl font-bold tracking-tight text-slate-950">Featured products</h1><p className="text-slate-600">Everything you need for a considered everyday.</p></div>
+        <Link href="/cart" className="rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white">Cart ({count})</Link>
       </div>
+      <input aria-label="Search products" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search products..." className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-emerald-500" />
+      {error ? <p className="rounded-2xl bg-rose-50 p-4 text-rose-700">{error}</p> : null}
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
         {products.map((product) => (
-          <article key={product.name} className="glass rounded-[1.75rem] p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-glow">
-            <div className="flex aspect-[4/3] items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-100 via-white to-amber-100 text-4xl font-bold text-slate-900">
-              {product.name.charAt(0)}
-            </div>
-            <div className="mt-4 flex items-start justify-between gap-4">
-              <div>
-                <h2 className="text-lg font-semibold text-slate-950">{product.name}</h2>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{product.description}</p>
-              </div>
-              <div className="rounded-full bg-slate-950 px-3 py-1 text-sm font-semibold text-white">{product.price}</div>
-            </div>
+          <article key={product.id} className="glass rounded-[1.75rem] p-5 shadow-sm">
+            <div className="flex aspect-[4/3] items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-100 via-white to-amber-100 text-4xl font-bold">{product.name.charAt(0)}</div>
+            <div className="mt-4"><div className="flex justify-between gap-3"><h2 className="text-lg font-semibold">{product.name}</h2><span className="font-semibold">${Number(product.price).toFixed(2)}</span></div><p className="mt-2 text-sm leading-6 text-slate-600">{product.description}</p><p className="mt-2 text-xs text-slate-500">{product.stock} in stock</p><button onClick={() => add(product)} disabled={!product.stock} className="mt-4 w-full rounded-2xl bg-emerald-700 px-4 py-3 text-sm font-semibold text-white disabled:bg-slate-300">Add to cart</button></div>
           </article>
         ))}
       </div>
