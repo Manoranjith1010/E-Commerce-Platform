@@ -78,11 +78,30 @@ export type AuthResponse = {
   refreshToken: string;
 };
 
+export type Product = {
+  id: string;
+  name: string;
+  slug: string;
+  description: string;
+  price: string | number;
+  stock: number;
+  imageUrl: string | null;
+  category: string;
+  isActive: boolean;
+};
+
 export const authApi = {
   register: (payload: { email: string; password: string; firstName: string; lastName: string }) =>
     api.post<AuthResponse>("/api/auth/register", payload),
   login: (payload: { email: string; password: string }) => api.post<AuthResponse>("/api/auth/login", payload),
   me: () => api.get<{ user: AuthResponse["user"] }>("/api/auth/me"),
+};
+
+export const commerceApi = {
+  products: (search = "") => api.get<{ products: Product[] }>("/api/products", { params: search ? { search } : undefined }),
+  createOrder: (payload: { shippingName: string; shippingAddress: string; items: Array<{ productId: string; quantity: number }> }) =>
+    api.post("/api/orders", payload),
+  orders: () => api.get("/api/orders"),
 };
 
 export default api;
